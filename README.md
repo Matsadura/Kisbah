@@ -2,7 +2,7 @@
 
 ## Description
 
-**Qantara** is a system administration and infrastructure project that aims to broaden knowledge of containerization. The goal is to set up a small infrastructure utilizing Docker and Docker Compose under specific rules. 
+**Kisbah** is a system administration and infrastructure project that aims to broaden knowledge of containerization. The goal is to set up a small infrastructure utilizing Docker and Docker Compose under specific rules. 
 
 Instead of deploying everything on a single host or VM, the project requires a microservices architecture. Each service runs in its own dedicated, lightweight container. The services in this stack include `nginx`, `mariadb`, `wordpress`, `redis`, `ftp`, `adminer`, `website`, and `cadvisor`. The project strictly relies on Docker Compose to orchestrate the build, deployment, and networking of these interconnected services.
 
@@ -20,7 +20,7 @@ Virtual Machines (VMs) employ a Hypervisor to emulate hardware, requiring a full
 Environment Variables are often passed in plaintext and can be exposed via process trees (e.g., `/proc`) or container inspection commands, posing a security risk for sensitive data. Docker Secrets act as a more secure alternative. This project explicitly utilizes Docker Secrets to pass sensitive files into the containers securely (e.g., `/run/secrets/db_password`, `/run/secrets/wp_admin_password`, and `/run/secrets/ftp_password`).
 
 #### Docker Network vs Host Network
-Using the Host Network removes network isolation, allowing the container to bind directly to the host's IP and ports. A Docker Network (like a user-defined bridge) creates an isolated subnet. Containers communicate with each other securely using internal DNS resolution on the custom `qantara_network`, exposing only strictly necessary entry ports to the outside host machine.
+Using the Host Network removes network isolation, allowing the container to bind directly to the host's IP and ports. A Docker Network (like a user-defined bridge) creates an isolated subnet. Containers communicate with each other securely using internal DNS resolution on the custom `kisbah_network`, exposing only strictly necessary entry ports to the outside host machine.
 
 #### Docker Volumes vs Bind Mounts
 Bind Mounts rely on the host machine's specific directory structure, bypassing Docker's volume management. Standard Docker Volumes are managed entirely by the Docker daemon (`/var/lib/docker/volumes/`). To satisfy the project requirements while ensuring persistent data on the host, this project bridges the two concepts: it uses Docker named volumes (`db_data` and `wp_data`) but configures them using the `local` driver with bind options linking directly to the host directories (`/home/zzaoui/data/mariadb` and `/home/zzaoui/data/wordpress`).
